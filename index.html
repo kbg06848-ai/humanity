@@ -2,113 +2,125 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>HUMANITY — 사람들의 생각으로 세상을 보다</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUMANITY</title>
 <style>
-:root{--ink:#111;--muted:#777;--line:#e9e9e9;--soft:#f6f6f6}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,22px);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);z-index:2}
-.logo{font-size:23px;font-weight:900;letter-spacing:.12em}
-nav{display:flex;gap:28px;font-size:13px;color:#555}
-nav a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:auto;padding:0 24px}
-.hero{padding:92px 0 64px;text-align:center}
-.eyebrow{font-size:11px;letter-spacing:.24em;color:#888;font-weight:700}
-h1{font-size:clamp(43px,8vw,82px);line-height:1.02;letter-spacing:-.075em;margin:20px 0 18px;font-weight:900}
-.hero p{font-size:16px;line-height:1.8;color:#666;margin:0}
-.hero .sub{font-size:12px;letter-spacing:.16em;color:#999;margin-top:18px}
-.section-title{display:flex;justify-content:space-between;align-items:end;margin:24px 0 18px}
-.section-title h2{font-size:22px;margin:0;letter-spacing:-.06em}
-.section-title span{font-size:12px;color:#888}
-.card{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,52px);box-shadow:0 14px 45px rgba(0,0,0,.035)}
-.tag{display:inline-block;background:#111;color:white;padding:7px 11px;border-radius:30px;font-size:10px;letter-spacing:.12em;font-weight:700}
-.question{font-size:clamp(25px,4.4vw,42px);line-height:1.35;letter-spacing:-.065em;margin:24px 0 30px;font-weight:800;max-width:800px}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{border:1px solid #ddd;background:white;border-radius:13px;padding:18px;text-align:left;font-size:15px;cursor:pointer;transition:.18s;color:#222}
-.choice:hover{border-color:#111;transform:translateY(-2px)}
-.choice:disabled{cursor:default;transform:none}
-.choice b{display:inline-flex;width:27px;height:27px;border-radius:50%;background:#f1f1f1;align-items:center;justify-content:center;margin-right:10px;font-size:12px}
-.primary{background:#111;color:white;border:0;border-radius:30px;padding:15px 26px;font-size:13px;font-weight:700;cursor:pointer}
-.primary:hover{background:#333}
-.result{display:none;margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
-.result h3{font-size:16px;margin:0 0 6px}
-.result p{font-size:12px;color:#888;margin:0 0 18px}
-.barrow{margin:15px 0}
-.barlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
-.bar{height:8px;border-radius:10px;background:#eee;overflow:hidden}
-.fill{height:100%;background:#111;border-radius:10px;width:0;transition:width .5s}
-.notice{font-size:11px;color:#999;margin-top:17px;line-height:1.6}
-.lower{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:58px 0 80px}
-.tile{background:var(--soft);border-radius:16px;padding:23px;min-height:132px}
-.tile strong{font-size:14px;display:block;margin-bottom:10px}
-.tile p{font-size:12px;color:#777;line-height:1.7;margin:0}
-footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:#999;font-size:11px;letter-spacing:.08em}
-@media(max-width:650px){header{height:64px}nav{gap:13px;font-size:11px}.hero{padding:70px 0 48px}.choices{grid-template-columns:1fr}.lower{grid-template-columns:1fr;margin:38px 0 55px}.section-title h2{font-size:19px}}
+body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif}
+header{padding:28px 22px;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:800;letter-spacing:4px}
+main{max-width:650px;margin:65px auto;padding:0 22px}
+.tag{font-size:12px;letter-spacing:3px;color:#777}
+h1{font-size:34px;line-height:1.35;margin:18px 0}
+.desc{color:#777;line-height:1.7}
+.options{margin-top:35px;display:grid;gap:12px}
+button{width:100%;padding:19px;text-align:left;background:white;border:1px solid #ddd;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{border-color:#111}
+button:disabled{opacity:.5}
+#result{margin-top:35px}
+.result-row{margin:18px 0}
+.result-label{display:flex;justify-content:space-between;margin-bottom:8px}
+.bar{height:9px;background:#eee;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:#111;width:0}
+#message{margin-top:20px;color:#555;line-height:1.6}
+footer{text-align:center;color:#aaa;font-size:12px;padding:50px 15px}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">HUMANITY<span style="color:#aaa">.</span></div>
-  <nav><a href="#question">오늘의 질문</a><a href="#about">서비스 소개</a></nav>
-</header>
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">A PLATFORM FOR HUMAN THOUGHTS</div>
-    <h1>세상의 생각을<br>한눈에.</h1>
-    <p>수많은 사람들의 선택이 모이면<br>우리가 사는 세상을 조금 더 잘 이해할 수 있습니다.</p>
-    <div class="sub">YOUR THOUGHT MATTERS.</div>
-  </section>
+<header><div class="logo">HUMANITY</div></header>
+<main>
+<div class="tag">THE WORLD THROUGH HUMAN MINDS</div>
+<h1>당신에게 100억 원이 생긴다면,<br>지금의 인생을 바꾸겠습니까?</h1>
+<p class="desc">당신의 선택은 무엇인가요?<br>사람들의 생각을 모아 세상의 흐름을 살펴봅니다.</p>
 
-  <section id="question">
-    <div class="section-title"><h2>오늘의 질문</h2><span>DAILY QUESTION · 01</span></div>
-    <div class="card">
-      <span class="tag">오늘의 선택</span>
-      <div class="question">당신에게 100억 원이 생긴다면,<br>지금의 인생을 바꾸겠습니까?</div>
-      <div class="choices" id="choices">
-        <button class="choice" data-i="0"><b>A</b> 지금의 삶을 유지한다</button>
-        <button class="choice" data-i="1"><b>B</b> 새로운 사업에 도전한다</button>
-        <button class="choice" data-i="2"><b>C</b> 가족과 소중한 사람을 위해 쓴다</button>
-        <button class="choice" data-i="3"><b>D</b> 세계를 여행하며 살아간다</button>
-      </div>
-      <div class="result" id="result">
-        <h3>당신의 선택을 확인했어요.</h3>
-        <p>아래는 이 기기에서 기록된 테스트 투표 결과입니다.</p>
-        <div id="bars"></div>
-        <div class="notice">※ 현재는 디자인과 작동을 확인하기 위한 데모입니다. 투표는 이 브라우저에만 저장되며, 다른 방문자의 투표와 합산되지 않습니다.</div>
-      </div>
-    </div>
-  </section>
+<div class="options" id="options">
+<button onclick="vote(1)">01. 지금의 삶을 유지한다</button>
+<button onclick="vote(2)">02. 새로운 사업에 도전한다</button>
+<button onclick="vote(3)">03. 가족과 소중한 사람을 위해 쓴다</button>
+<button onclick="vote(4)">04. 세계를 여행하며 살아간다</button>
+</div>
 
-  <section class="lower" id="about">
-    <div class="tile"><strong>01 — 질문</strong><p>일상 속 흥미로운 질문을 매일 만납니다.</p></div>
-    <div class="tile"><strong>02 — 선택</strong><p>정답 대신 나만의 생각과 선택을 남깁니다.</p></div>
-    <div class="tile"><strong>03 — 발견</strong><p>사람들의 다양한 관점을 데이터로 살펴봅니다.</p></div>
-  </section>
+<p id="message">투표 결과를 불러오는 중입니다.</p>
+<div id="result"></div>
 </main>
-<footer>HUMANITY © 2026 · THE WORLD THROUGH HUMAN MINDS</footer>
+<footer>HUMANITY · The World Through Human Minds</footer>
+
 <script>
-const labels=["지금의 삶을 유지한다","새로운 사업에 도전한다","가족과 소중한 사람을 위해 쓴다","세계를 여행하며 살아간다"];
-const key="humanity_demo_vote_v1";
-const buttons=[...document.querySelectorAll(".choice")];
-function render(selected){
-  const counts=[18,32,29,21]; // 예시 데이터: 실제 전체 투표가 아님
-  if(selected!==null) counts[selected]+=1;
-  const total=counts.reduce((a,b)=>a+b,0);
-  document.getElementById("bars").innerHTML=labels.map((label,i)=>`
-    <div class="barrow"><div class="barlabel"><span>${label}</span><strong>${Math.round(counts[i]/total*100)}%</strong></div>
-    <div class="bar"><div class="fill" style="width:${counts[i]/total*100}%"></div></div></div>`).join("");
-  document.getElementById("result").style.display="block";
+const URL="https://qzkrivcesejrhjrusyoj.supabase.co";
+const KEY="sb_publishable_BQ2YRFQtjFVusMLj2pwzxg_n3Vs4LVr";
+const QUESTION="daily-100-billion";
+
+const headers={
+ "apikey":KEY,
+ "Authorization":"Bearer "+KEY,
+ "Content-Type":"application/json"
+};
+
+function voterId(){
+ let id=localStorage.getItem("humanity_voter_id");
+ if(!id){
+  id=crypto.randomUUID();
+  localStorage.setItem("humanity_voter_id",id);
+ }
+ return id;
 }
-const saved=localStorage.getItem(key);
-if(saved!==null){buttons.forEach((b,i)=>{b.disabled=true;if(i===Number(saved))b.style.borderColor="#111"});render(Number(saved));}
-buttons.forEach(button=>button.addEventListener("click",()=>{
-  const selected=Number(button.dataset.i);
-  localStorage.setItem(key,String(selected));
-  buttons.forEach((b,i)=>{b.disabled=true;if(i===selected)b.style.borderColor="#111"});
-  render(selected);
-}));
+
+async function loadResults(){
+ try{
+  const response=await fetch(URL+"/rest/v1/rpc/get_vote_counts",{
+   method:"POST",
+   headers,
+   body:JSON.stringify({p_question_id:QUESTION})
+  });
+  if(!response.ok) throw new Error(await response.text());
+  const data=await response.json();
+  let total=data.reduce((sum,row)=>sum+Number(row.vote_count),0);
+  document.getElementById("result").innerHTML=data.map(row=>{
+   const count=Number(row.vote_count);
+   const percent=total?Math.round(count/total*100):0;
+   const names=["","지금의 삶을 유지한다","새로운 사업에 도전한다","가족과 소중한 사람을 위해 쓴다","세계 여행"];
+   return `<div class="result-row">
+   <div class="result-label"><span>${names[row.option_number]}</span><b>${count}표 (${percent}%)</b></div>
+   <div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+   </div>`;
+  }).join("");
+  document.getElementById("message").textContent="현재 총 "+total+"명이 참여했습니다.";
+ }catch(error){
+  document.getElementById("message").textContent="투표 결과를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  console.error(error);
+ }
+}
+
+async function vote(number){
+ const message=document.getElementById("message");
+ const buttons=document.querySelectorAll("#options button");
+ if(localStorage.getItem("humanity_voted_"+QUESTION)){
+  message.textContent="이미 투표에 참여했습니다.";
+  return;
+ }
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const response=await fetch(URL+"/rest/v1/votes",{
+   method:"POST",
+   headers:{...headers,"Prefer":"return=minimal"},
+   body:JSON.stringify({
+    question_id:QUESTION,
+    option_number:number,
+    voter_id:voterId()
+   })
+  });
+  if(!response.ok) throw new Error(await response.text());
+  localStorage.setItem("humanity_voted_"+QUESTION,"true");
+  message.textContent="소중한 의견이 등록되었습니다!";
+  await loadResults();
+ }catch(error){
+  message.textContent="투표 등록에 실패했습니다. 다시 시도해 주세요.";
+  console.error(error);
+  buttons.forEach(b=>b.disabled=false);
+ }
+}
+
+loadResults();
 </script>
 </body>
 </html>
