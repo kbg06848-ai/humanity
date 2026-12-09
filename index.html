@@ -105,7 +105,7 @@ HUMANITY · THE WORLD THROUGH HUMAN MINDS
 const URL="https://qzkrivcesejrhjrusyoj.supabase.co";
 const KEY="sb_publishable_BQ2YRFQtjFVusMLj2pwzxg_n3Vs4LVr";
 
-const questions=[
+let questions = [
 {
 id:"daily-100-billion",
 category:"LIFE · MONEY",
@@ -159,7 +159,30 @@ const headers={
 };
 
 let currentQuestion=questions[0];
+async function loadQuestionsFromDatabase() {
+  try {
+    const response = await fetch(
+      URL + "/rest/v1/questions?select=id,title,options,category&order=created_at.asc",
+      { headers }
+    );
 
+    if (!response.ok) {
+      throw new Error("질문 불러오기 실패");
+    }
+
+    const data = await response.json();
+
+    if (data.length > 0) {
+      questions = data;
+      currentQuestion = questions[0];
+      showTopics();
+      renderOptions();
+      loadResults();
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
 function voterId(){
 let id=localStorage.getItem("humanity_voter_id");
 if(!id){
@@ -280,6 +303,7 @@ buttons.forEach(b=>b.disabled=false);
 showTopics();
 renderOptions();
 loadResults();
+loadQuestionsFromDatabase();
 </script>
 </body>
 </html>
