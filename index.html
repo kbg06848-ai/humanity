@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,120 +8,279 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif}
-header{padding:28px 22px;border-bottom:1px solid #eee}
-.logo{font-size:25px;font-weight:800;letter-spacing:4px}
-main{max-width:650px;margin:65px auto;padding:0 22px}
-.tag{font-size:12px;letter-spacing:3px;color:#777}
-h1{font-size:34px;line-height:1.35;margin:18px 0}
-.desc{color:#777;line-height:1.7}
-.options{margin-top:35px;display:grid;gap:12px}
-button{width:100%;padding:19px;text-align:left;background:white;border:1px solid #ddd;border-radius:8px;font-size:16px;cursor:pointer}
-button:hover{border-color:#111}
-button:disabled{opacity:.5}
-#result{margin-top:35px}
-.result-row{margin:18px 0}
-.result-label{display:flex;justify-content:space-between;margin-bottom:8px}
-.bar{height:9px;background:#eee;border-radius:10px;overflow:hidden}
-.fill{height:100%;background:#111;width:0}
-#message{margin-top:20px;color:#555;line-height:1.6}
-footer{text-align:center;color:#aaa;font-size:12px;padding:50px 15px}
+header{padding:24px 22px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:800;letter-spacing:4px}
+.menu{font-size:11px;color:#777;letter-spacing:2px}
+main{max-width:850px;margin:55px auto;padding:0 22px}
+.tag{font-size:11px;letter-spacing:3px;color:#888}
+h1{font-size:38px;line-height:1.35;margin:18px 0}
+.desc{color:#777;line-height:1.8}
+.section{margin-top:55px}
+.section-title{font-size:21px;font-weight:bold;margin-bottom:18px}
+.card{border:1px solid #e5e5e5;border-radius:12px;padding:23px;margin-bottom:13px}
+.category{font-size:11px;color:#888;letter-spacing:2px}
+.card h2{font-size:20px;line-height:1.5;margin:12px 0}
+.card p{font-size:13px;color:#888;line-height:1.7}
+.topic-button{width:100%;text-align:left;background:white;color:#111;border:1px solid #e5e5e5;border-radius:10px;padding:20px;cursor:pointer}
+.topic-button:hover{border-color:#111}
+.options{display:grid;gap:10px;margin-top:20px}
+.options button{width:100%;padding:16px;text-align:left;background:white;color:#111;border:1px solid #ddd;border-radius:8px;font-size:15px;cursor:pointer}
+.options button:hover{border-color:#111}
+button:disabled{opacity:.5;cursor:default}
+#result{margin-top:20px}
+.result-row{margin:15px 0}
+.result-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;font-size:13px}
+.bar{height:8px;background:#eee;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:#111}
+#message{color:#777;font-size:13px;margin-top:15px;line-height:1.6}
+footer{text-align:center;padding:55px 15px;color:#aaa;font-size:11px}
+@media(max-width:600px){
+h1{font-size:30px}
+main{margin:40px auto}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">HUMANITY</div></header>
+<header>
+<div class="logo">HUMANITY</div>
+<div class="menu">THINK · CHOOSE · SHARE</div>
+</header>
+
 <main>
 <div class="tag">THE WORLD THROUGH HUMAN MINDS</div>
-<h1>당신에게 100억 원이 생긴다면,<br>지금의 인생을 바꾸겠습니까?</h1>
-<p class="desc">당신의 선택은 무엇인가요?<br>사람들의 생각을 모아 세상의 흐름을 살펴봅니다.</p>
+<h1>세상은 사람들의<br>생각으로 만들어집니다.</h1>
+<p class="desc">
+하나의 질문, 수많은 생각.<br>
+당신의 선택으로 세상의 흐름을 살펴보세요.
+</p>
 
-<div class="options" id="options">
-<button onclick="vote(1)">01. 지금의 삶을 유지한다</button>
-<button onclick="vote(2)">02. 새로운 사업에 도전한다</button>
-<button onclick="vote(3)">03. 가족과 소중한 사람을 위해 쓴다</button>
-<button onclick="vote(4)">04. 세계를 여행하며 살아간다</button>
-</div>
-
+<section class="section">
+<div class="section-title">오늘의 질문</div>
+<div class="card">
+<div class="category" id="questionCategory">LIFE · MONEY</div>
+<h2 id="questionTitle">당신에게 100억 원이 생긴다면, 지금의 인생을 바꾸겠습니까?</h2>
+<p>당신의 생각을 선택해 주세요.</p>
+<div class="options" id="options"></div>
 <p id="message">투표 결과를 불러오는 중입니다.</p>
 <div id="result"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-title">다양한 질문</div>
+<p class="desc">관심 있는 주제를 선택해 참여해 보세요.</p>
+<div id="topics"></div>
+</section>
+
+<section class="section">
+<div class="section-title">EXPLORE CATEGORIES</div>
+<div class="card">
+<div class="category">01 · SOCIETY</div>
+<h2>사회와 세상</h2>
+<p>우리가 살아가는 사회에 대한 생각</p>
+</div>
+<div class="card">
+<div class="category">02 · ECONOMY</div>
+<h2>경제와 돈</h2>
+<p>돈, 소비, 성공에 대한 선택</p>
+</div>
+<div class="card">
+<div class="category">03 · CULTURE</div>
+<h2>문화와 가치관</h2>
+<p>사람들의 취향과 가치관</p>
+</div>
+<div class="card">
+<div class="category">04 · LIFE</div>
+<h2>일상과 인생</h2>
+<p>삶의 다양한 순간과 선택</p>
+</div>
+</section>
 </main>
-<footer>HUMANITY · The World Through Human Minds</footer>
+
+<footer>
+HUMANITY · THE WORLD THROUGH HUMAN MINDS
+</footer>
 
 <script>
 const URL="https://qzkrivcesejrhjrusyoj.supabase.co";
 const KEY="sb_publishable_BQ2YRFQtjFVusMLj2pwzxg_n3Vs4LVr";
-const QUESTION="daily-100-billion";
+
+const questions=[
+{
+id:"daily-100-billion",
+category:"LIFE · MONEY",
+title:"당신에게 100억 원이 생긴다면, 지금의 인생을 바꾸겠습니까?",
+options:[
+"지금의 삶을 유지한다",
+"새로운 사업에 도전한다",
+"가족과 소중한 사람을 위해 쓴다",
+"세계 여행을 떠난다"
+]
+},
+{
+id:"society-technology",
+category:"SOCIETY · TECHNOLOGY",
+title:"인공지능이 인간의 일자리를 대체한다면 어떻게 생각하나요?",
+options:[
+"기술 발전을 환영한다",
+"일자리가 줄어들까 걱정된다",
+"새로운 기회가 생길 것이다",
+"정부의 규제가 필요하다"
+]
+},
+{
+id:"economy-success",
+category:"ECONOMY · SUCCESS",
+title:"인생에서 성공을 결정하는 가장 중요한 요소는 무엇일까요?",
+options:[
+"돈과 경제력",
+"능력과 노력",
+"인간관계와 인맥",
+"운과 좋은 기회"
+]
+},
+{
+id:"life-happiness",
+category:"LIFE · HAPPINESS",
+title:"당신이 생각하는 행복에 가장 가까운 것은 무엇인가요?",
+options:[
+"경제적으로 여유로운 삶",
+"사랑하는 사람과 함께하는 삶",
+"자유롭게 살아가는 삶",
+"내가 원하는 일을 하는 삶"
+]
+}
+];
 
 const headers={
- "apikey":KEY,
- "Authorization":"Bearer "+KEY,
- "Content-Type":"application/json"
+"apikey":KEY,
+"Authorization":"Bearer "+KEY,
+"Content-Type":"application/json"
 };
 
+let currentQuestion=questions[0];
+
 function voterId(){
- let id=localStorage.getItem("humanity_voter_id");
- if(!id){
-  id=crypto.randomUUID();
-  localStorage.setItem("humanity_voter_id",id);
- }
- return id;
+let id=localStorage.getItem("humanity_voter_id");
+if(!id){
+id=crypto.randomUUID();
+localStorage.setItem("humanity_voter_id",id);
+}
+return id;
+}
+
+function showTopics(){
+const container=document.getElementById("topics");
+container.innerHTML=questions.map((q,index)=>`
+<button class="topic-button" onclick="selectQuestion(${index})">
+<div class="category">${q.category}</div>
+<h2>${q.title}</h2>
+<p>질문을 선택하고 사람들의 생각을 확인하세요 →</p>
+</button>
+`).join("");
+}
+
+function selectQuestion(index){
+currentQuestion=questions[index];
+document.getElementById("questionCategory").textContent=currentQuestion.category;
+document.getElementById("questionTitle").textContent=currentQuestion.title;
+document.getElementById("message").textContent="투표 결과를 불러오는 중입니다.";
+document.getElementById("result").innerHTML="";
+renderOptions();
+loadResults();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderOptions(){
+const container=document.getElementById("options");
+container.innerHTML=currentQuestion.options.map((option,index)=>`
+<button onclick="vote(${index+1})">
+0${index+1}. ${option}
+</button>
+`).join("");
+
+if(localStorage.getItem("humanity_voted_"+currentQuestion.id)){
+container.querySelectorAll("button").forEach(b=>b.disabled=true);
+}
 }
 
 async function loadResults(){
- try{
-  const response=await fetch(URL+"/rest/v1/rpc/get_vote_counts",{
-   method:"POST",
-   headers,
-   body:JSON.stringify({p_question_id:QUESTION})
-  });
-  if(!response.ok) throw new Error(await response.text());
-  const data=await response.json();
-  let total=data.reduce((sum,row)=>sum+Number(row.vote_count),0);
-  document.getElementById("result").innerHTML=data.map(row=>{
-   const count=Number(row.vote_count);
-   const percent=total?Math.round(count/total*100):0;
-   const names=["","지금의 삶을 유지한다","새로운 사업에 도전한다","가족과 소중한 사람을 위해 쓴다","세계 여행"];
-   return `<div class="result-row">
-   <div class="result-label"><span>${names[row.option_number]}</span><b>${count}표 (${percent}%)</b></div>
-   <div class="bar"><div class="fill" style="width:${percent}%"></div></div>
-   </div>`;
-  }).join("");
-  document.getElementById("message").textContent="현재 총 "+total+"명이 참여했습니다.";
- }catch(error){
-  document.getElementById("message").textContent="투표 결과를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
-  console.error(error);
- }
+try{
+const response=await fetch(URL+"/rest/v1/rpc/get_vote_counts",{
+method:"POST",
+headers,
+body:JSON.stringify({p_question_id:currentQuestion.id})
+});
+if(!response.ok)throw new Error(await response.text());
+
+const data=await response.json();
+const total=data.reduce((sum,row)=>sum+Number(row.vote_count),0);
+
+document.getElementById("result").innerHTML=data.map(row=>{
+const count=Number(row.vote_count);
+const percent=total?Math.round(count/total*100):0;
+const name=currentQuestion.options[Number(row.option_number)-1]||"선택지";
+
+return `<div class="result-row">
+<div class="result-label">
+<span>${name}</span>
+<b>${count}표 (${percent}%)</b>
+</div>
+<div class="bar">
+<div class="fill" style="width:${percent}%"></div>
+</div>
+</div>`;
+}).join("");
+
+document.getElementById("message").textContent=
+"현재 총 "+total+"명이 참여했습니다.";
+
+}catch(error){
+document.getElementById("message").textContent=
+"결과를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+console.error(error);
+}
 }
 
 async function vote(number){
- const message=document.getElementById("message");
- const buttons=document.querySelectorAll("#options button");
- if(localStorage.getItem("humanity_voted_"+QUESTION)){
-  message.textContent="이미 투표에 참여했습니다.";
-  return;
- }
- buttons.forEach(b=>b.disabled=true);
- try{
-  const response=await fetch(URL+"/rest/v1/votes",{
-   method:"POST",
-   headers:{...headers,"Prefer":"return=minimal"},
-   body:JSON.stringify({
-    question_id:QUESTION,
-    option_number:number,
-    voter_id:voterId()
-   })
-  });
-  if(!response.ok) throw new Error(await response.text());
-  localStorage.setItem("humanity_voted_"+QUESTION,"true");
-  message.textContent="소중한 의견이 등록되었습니다!";
-  await loadResults();
- }catch(error){
-  message.textContent="투표 등록에 실패했습니다. 다시 시도해 주세요.";
-  console.error(error);
-  buttons.forEach(b=>b.disabled=false);
- }
+const message=document.getElementById("message");
+const buttons=document.querySelectorAll("#options button");
+
+if(localStorage.getItem("humanity_voted_"+currentQuestion.id)){
+message.textContent="이미 투표에 참여했습니다.";
+return;
 }
 
+buttons.forEach(b=>b.disabled=true);
+
+try{
+const response=await fetch(URL+"/rest/v1/votes",{
+method:"POST",
+headers:{...headers,"Prefer":"return=minimal"},
+body:JSON.stringify({
+question_id:currentQuestion.id,
+option_number:number,
+voter_id:voterId()
+})
+});
+
+if(!response.ok)throw new Error(await response.text());
+
+localStorage.setItem("humanity_voted_"+currentQuestion.id,"true");
+message.textContent="소중한 의견이 등록되었습니다!";
+await loadResults();
+
+}catch(error){
+message.textContent="투표 등록에 실패했습니다. 다시 시도해 주세요.";
+console.error(error);
+buttons.forEach(b=>b.disabled=false);
+}
+}
+
+showTopics();
+renderOptions();
 loadResults();
 </script>
 </body>
 </html>
+
